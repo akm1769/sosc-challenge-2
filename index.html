@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A beginner-friendly, step-by-step checklist for making your first open-source contribution on GitHub.">
+  <title>Open-Source Contribution Checklist</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Open-Source Contribution Checklist home">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span>Open-Source Contribution Checklist</span>
+      </a>
+      <span class="header-note">Your first pull request, step by step.</span>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Beginner friendly · No account needed</p>
+      <h1 id="page-title">Open-Source Contribution Checklist</h1>
+      <p class="intro-text">
+        Paste a GitHub repository, work through nine clear steps, and open your first pull request with confidence.
+        Your progress is saved automatically in this browser.
+      </p>
+    </section>
+
+    <section class="setup" aria-labelledby="setup-heading">
+      <h2 id="setup-heading">Set up your checklist</h2>
+      <form id="repo-form" class="repo-form" novalidate>
+        <div class="field">
+          <label for="repo-url">GitHub repository URL</label>
+          <input
+            type="url"
+            id="repo-url"
+            name="repoUrl"
+            placeholder="https://github.com/owner/repo"
+            autocomplete="url"
+            spellcheck="false"
+            required
+            aria-describedby="repo-url-hint repo-url-error"
+          >
+          <p id="repo-url-hint" class="field-hint">Example: https://github.com/owner/repo</p>
+          <p id="repo-url-error" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="branch-name">
+            Branch name <span class="optional">(optional)</span>
+          </label>
+          <input
+            type="text"
+            id="branch-name"
+            name="branchName"
+            placeholder="main"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-describedby="branch-name-hint"
+          >
+          <p id="branch-name-hint" class="field-hint">Leave blank to use the repository's default branch.</p>
+        </div>
+
+        <button type="submit" id="generate-checklist" class="button button-primary">
+          Generate checklist
+        </button>
+      </form>
+    </section>
+
+    <section class="progress-section" aria-labelledby="progress-heading">
+      <div class="progress-header">
+        <div>
+          <h2 id="progress-heading">Your progress</h2>
+          <p id="progress-text" class="progress-text" aria-live="polite">0 of 9 steps complete</p>
+        </div>
+        <button type="button" id="reset-progress" class="button button-secondary">Reset progress</button>
+      </div>
+      <div
+        id="progress-bar"
+        class="progress-bar"
+        role="progressbar"
+        aria-labelledby="progress-heading"
+        aria-valuemin="0"
+        aria-valuemax="9"
+        aria-valuenow="0"
+        aria-valuetext="0 of 9 steps complete"
+      >
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <section class="checklist-section" aria-labelledby="checklist-heading">
+      <div class="checklist-header">
+        <h2 id="checklist-heading">Contribution checklist</h2>
+        <p id="repo-summary" class="repo-summary">Paste a repository URL above to get started.</p>
+      </div>
+
+      <p id="checklist-empty" class="empty-state">
+        Your personalized, interactive checklist will appear here after you enter a GitHub repository.
+      </p>
+
+      <div id="checklist" class="checklist" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Progress is stored only in this browser. Built for first-time contributors.</p>
+    </div>
+  </footer>
+</body>
+</html>
